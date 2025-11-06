@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import AppRouter from "./routes/AppRouter";
+import { UserContext } from "./contexts/UserContext";
 
-function App() {
+//estado de usuario a toda la app mediante Context
+//null indica "no autenticado" (estado inicial)
+const App = () => {
+  const [user, setUser] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    //UserContext envuelve la aplicación y comparte un objeto { user, setUser } como valor.
+    //setUser lo llamaremos para iniciar, cerrar sesión o actualizar datos de usuario
+    //AppRouter es el árbol de rutas usadas
+    <UserContext.Provider value={{ user, setUser }}>
+      <AppRouter />
+    </UserContext.Provider>
   );
-}
+};
 
 export default App;
